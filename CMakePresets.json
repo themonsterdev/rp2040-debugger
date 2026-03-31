@@ -1,0 +1,83 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName": "Default Config",
+      "description": "Default build",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "PICO_PLATFORM": "rp2040",
+        "PICO_BOARD": "pico",
+        "PICO_COMPILER": "pico_arm_cortex_m0plus_gcc",
+        "PICO_GCC_TRIPLE": "arm-none-eabi",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "inherits": "default",
+      "name": "debug-default",
+      "displayName": "Debug default config",
+      "description": "Debug default build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "inherits": "default",
+      "name": "release-default",
+      "displayName": "Release default config",
+      "description": "Release default build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug-build",
+      "configurePreset": "debug-default"
+    },
+    {
+      "name": "release-build",
+      "configurePreset": "release-default"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "debug-test",
+      "configurePreset": "debug-default",
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "stopOnFailure": true
+      }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "default",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "debug-default"
+        },
+        {
+          "type": "build",
+          "name": "debug-build"
+        },
+        {
+          "type": "test",
+          "name": "debug-test"
+        }
+      ]
+    }
+  ]
+}
